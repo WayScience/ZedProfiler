@@ -36,6 +36,7 @@ dependencies = [
   "pandera>=0.31.1",
   "pyarrow>=23.0.1",
   "pydantic>=2.10",
+  "pykarambola>=0.7.1",
   "scikit-image>=0.26",
   "scipy>=1.14",
   "tomli>=2.4.1",

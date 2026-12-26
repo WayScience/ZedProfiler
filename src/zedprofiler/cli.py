@@ -29,6 +29,7 @@ from pathlib import Path
 from zedprofiler.featurization.colocalization import compute_colocalization
 from zedprofiler.featurization.granularity import compute_granularity
 from zedprofiler.featurization.intensity import compute_intensity
+from zedprofiler.featurization.minkowski import compute_minkowski
 from zedprofiler.featurization.neighbors import compute_neighbors
 from zedprofiler.featurization.texture import compute_texture
 from zedprofiler.featurization.volumesizeshape import compute_volume_size_shape
@@ -71,7 +72,7 @@ _TWO_CHANNEL_TYPES = ("Colocalization",)
 # Channel-agnostic features: their computation does not use the channel image,
 # but like every ZedProfiler feature they are namespaced by a channel for
 # warehouse organization, so a channel (for naming only) is still required.
-_CHANNEL_AGNOSTIC_TYPES = ("VolumeSizeShape", "Neighbors")
+_CHANNEL_AGNOSTIC_TYPES = ("VolumeSizeShape", "Minkowski", "Neighbors")
 
 ALL_FEATURE_TYPES = (
     *_SINGLE_CHANNEL_TYPES,
@@ -185,6 +186,11 @@ def _run_single_channel(
     )
     if feature_type == "VolumeSizeShape":
         df = compute_volume_size_shape(
+            image_set_loader=image_set_loader,
+            object_loader=object_loader,
+        )
+    elif feature_type == "Minkowski":
+        df = compute_minkowski(
             image_set_loader=image_set_loader,
             object_loader=object_loader,
         )
@@ -358,7 +364,7 @@ def _auto_requests(
     """Generate requests over the channel x compartment cross-product.
 
     Used when ``--features`` is given without explicit ``--feature`` specs.
-    Channel-agnostic features (VolumeSizeShape, Neighbors) use the first
+    Channel-agnostic features (VolumeSizeShape, Minkowski, Neighbors) use the first
     channel for naming only. Colocalization runs on each ordered channel pair
     x compartment.
     """

@@ -8,6 +8,7 @@ from zedprofiler.featurization import (
     colocalization,
     granularity,
     intensity,
+    minkowski,
     neighbors,
     texture,
     volumesizeshape,

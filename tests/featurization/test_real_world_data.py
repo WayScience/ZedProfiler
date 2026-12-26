@@ -43,6 +43,7 @@ import pytest
 from zedprofiler.featurization.colocalization import compute_colocalization
 from zedprofiler.featurization.granularity import compute_granularity
 from zedprofiler.featurization.intensity import compute_intensity
+from zedprofiler.featurization.minkowski import compute_minkowski
 from zedprofiler.featurization.neighbors import compute_neighbors
 from zedprofiler.featurization.texture import compute_texture
 from zedprofiler.featurization.volumesizeshape import compute_volume_size_shape
@@ -364,6 +365,14 @@ FEATURE_RUNNERS = (
         expected_column_token="VolumeSizeShape",
     ),
     FeatureRunner(
+        name="minkowski",
+        run=lambda loaded_case: compute_minkowski(
+            image_set_loader=loaded_case.image_set_loader,
+            object_loader=loaded_case.object_loader,
+        ),
+        expected_column_token="Minkowski",
+    ),
+    FeatureRunner(
         name="intensity",
         run=lambda loaded_case: compute_intensity(loaded_case.object_loader),
         expected_column_token="Intensity",
@@ -479,6 +488,36 @@ def test_real_world_volumes_match_label_voxel_counts(
     reference_volumes = _expected_volumes_from_label(label)
 
     assert zedprofiler_volumes == reference_volumes
+
+
+@pytest.mark.parametrize("case", IMAGE_CASES, ids=_image_case_id)
+def test_real_world_minkowski_volume_matches_voxel_counts(
+    case: tuple[RealDatasetCase, RealImageCase],
+) -> None:
+    """Minkowski ``W000`` agrees with the mask's voxel-count volume on real nuclei.
+
+    ``W000`` comes from a marching-cubes surface, so it is not identical to the
+    voxel count, but it must stay within 1% for these large 3D nuclei.
+    """
+    dataset_case, image_case = case
+    label = tifffile.imread(image_case.label_path)
+    loaded_case = _load_nuclei_case(dataset_case, image_case)
+
+    df = compute_minkowski(
+        image_set_loader=loaded_case.image_set_loader,
+        object_loader=loaded_case.object_loader,
+    )
+
+    volume_column = next(
+        column for column in df.columns if column.endswith("_Minkowski_W000")
+    )
+    reference_volumes = _expected_volumes_from_label(label)
+    for object_id, volume in zip(
+        df["Metadata_Object_ObjectID"],
+        df[volume_column],
+        strict=True,
+    ):
+        assert volume == pytest.approx(reference_volumes[int(object_id)], rel=0.01)
 
 
 @pytest.mark.parametrize("case", IMAGE_CASES, ids=_image_case_id)

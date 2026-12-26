@@ -128,16 +128,18 @@ def test_output_path_mirrors_save_features_as_parquet_naming() -> None:
 
 
 def test_auto_requests_single_channel_no_colocalization() -> None:
-    """One channel x one compartment yields the 5 single-channel types only."""
-    requests = _auto_requests(
-        ["DNA"],
-        ["Nuclei"],
-        ["VolumeSizeShape", "Intensity", "Neighbors", "Texture", "Granularity"],
-    )
+    """One channel x one compartment yields the 6 single-channel types only."""
+    feature_types = [
+        "VolumeSizeShape",
+        "Minkowski",
+        "Intensity",
+        "Neighbors",
+        "Texture",
+        "Granularity",
+    ]
+    requests = _auto_requests(["DNA"], ["Nuclei"], feature_types)
     types = sorted(str(r["type"]) for r in requests)
-    assert types == sorted(
-        ["VolumeSizeShape", "Intensity", "Neighbors", "Texture", "Granularity"],
-    )
+    assert types == sorted(feature_types)
     # Channel-agnostic features use the first (only) channel for naming.
     vol = next(r for r in requests if r["type"] == "VolumeSizeShape")
     assert vol["channel"] == "DNA"
@@ -315,7 +317,7 @@ def _tiny_image_set_loader(
 
 @pytest.mark.parametrize(
     "feature_type",
-    ["Neighbors", "Texture", "Granularity", "VolumeSizeShape"],
+    ["Neighbors", "Texture", "Granularity", "VolumeSizeShape", "Minkowski"],
 )
 @pytest.mark.parametrize("anisotropy_spacing", ANISOTROPY_SPACINGS)
 def test_run_single_channel_dispatches_each_type(
@@ -445,6 +447,16 @@ def test_cli_features_selector_restricts_outputs(tmp_path: Path) -> None:
         "Nuclei_DNA_Intensity_cpu_features.parquet",
         "Nuclei_DNA_VolumeSizeShape_cpu_features.parquet",
     ]
+
+    out_dir_minkowski = tmp_path / "shard_minkowski"
+    assert _run(_base_run_args(out_dir_minkowski, "--features=Minkowski")) == 0
+    assert [p.name for p in out_dir_minkowski.glob("*.parquet")] == [
+        "Nuclei_DNA_Minkowski_cpu_features.parquet",
+    ]
+    minkowski_df = pd.read_parquet(
+        out_dir_minkowski / "Nuclei_DNA_Minkowski_cpu_features.parquet"
+    )
+    assert "Nuclei_DNA_Minkowski_W000" in minkowski_df.columns
 
     out_dir2 = tmp_path / "shard2"
     assert _run(_base_run_args(out_dir2, "--features=Intensity")) == 0
