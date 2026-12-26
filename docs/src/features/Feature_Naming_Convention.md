@@ -113,6 +113,7 @@ The `<featuretype>` component:
   - `Colocalization` - channel colocalization metrics
   - `Granularity` - granular spectrum and texture-at-scale features
   - `Intensity` - pixel intensity statistics
+  - `Minkowski` - Minkowski functionals and tensors (curvature, anisotropy, orientation)
   - `Neighbors` - spatial relationship and neighbor counting
   - `SAMMed3D` - deep learning features from SAM-med3d model
   - `Texture` - haralick texture features

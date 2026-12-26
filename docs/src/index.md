@@ -34,6 +34,7 @@ features/areasizeshape
 features/colocalization
 features/granularity
 features/intensity
+features/minkowski
 features/neighbors
 features/texture
 ```

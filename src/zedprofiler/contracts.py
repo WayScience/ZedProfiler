@@ -43,6 +43,7 @@ FEATURES = [
     "Granularity",
     "Texture",
     "Intensity",
+    "Minkowski",
     "Neighbors",
     "VolumeSizeShape",
 ]

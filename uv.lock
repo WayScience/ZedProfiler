@@ -3427,6 +3427,16 @@ wheels = [
 ]
 
 [[package]]
+name = "pykarambola"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "numpy" },
+    { name = "scipy" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7e/7e/8abb32fa1d12cc80c1498556a984531b2ac56296cc18a18b9815b2f302ac/pykarambola-0.7.1.tar.gz", hash = "sha256:9e7951b025cc9e962458472e7dc9d725937e0773f427706f3737ee0c8e47e8af", size = 88976, upload-time = "2026-12-08T03:42:10.158Z" }
+
+[[package]]
 name = "pyparsing"
 version = "3.3.2"
 source = { registry = "https://pypi.org/simple" }
@@ -4979,6 +4989,7 @@ dependencies = [
     { name = "pandera" },
     { name = "pyarrow" },
     { name = "pydantic" },
+    { name = "pykarambola" },
     { name = "scikit-image" },
     { name = "scipy" },
     { name = "tomli" },
@@ -5022,6 +5033,7 @@ requires-dist = [
     { name = "pandera", specifier = ">=0.31.1" },
     { name = "pyarrow", specifier = ">=23.0.1" },
     { name = "pydantic", specifier = ">=2.10" },
+    { name = "pykarambola", specifier = ">=0.7.1" },
     { name = "scikit-image", specifier = ">=0.26" },
     { name = "scipy", specifier = ">=1.14" },
     { name = "tomli", specifier = ">=2.4.1" },

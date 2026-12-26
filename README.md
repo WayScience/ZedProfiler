@@ -69,7 +69,7 @@ ZedProfiler run \
 
 ### Feature types
 
-`VolumeSizeShape`, `Intensity`, `Neighbors`, `Texture`, and `Granularity` are single-channel features run per channel x compartment. `Colocalization` is a two-channel feature run per ordered channel pair x compartment.
+`VolumeSizeShape`, `Minkowski`, `Intensity`, `Neighbors`, `Texture`, and `Granularity` are single-channel features run per channel x compartment. `Colocalization` is a two-channel feature run per ordered channel pair x compartment.
 
 ### Outputs
 

@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from zedprofiler.featurization import volumesizeshape
+from zedprofiler.featurization import minkowski, volumesizeshape
 from zedprofiler.IO.feature_writing_utils import (
     FeatureMetadata,
     format_morphology_feature_name,
@@ -131,6 +131,15 @@ class TestIntegrationWorkflows:
         assert name1 == name2
         assert isinstance(name1, str)
         assert len(name1) > 0
+
+    def test_minkowski_schema_consistency(self) -> None:
+        """Test that minkowski maintains consistent, empty no-data output."""
+        result1 = minkowski.compute_minkowski()
+        result2 = minkowski.compute_minkowski()
+
+        assert isinstance(result1, pd.DataFrame)
+        assert list(result1.columns) == list(result2.columns)
+        assert result1.empty
 
     def test_volumesizeshape_schema_consistency(self) -> None:
         """Test that volumesizeshape maintains consistent output schema."""

@@ -15,6 +15,9 @@ Featurization utils
 .. automodule:: zedprofiler.featurization.intensity
     :members:
     :undoc-members:
+.. automodule:: zedprofiler.featurization.minkowski
+    :members:
+    :undoc-members:
 .. automodule:: zedprofiler.featurization.neighbors
     :members:
     :undoc-members:
